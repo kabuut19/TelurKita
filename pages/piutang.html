@@ -1,0 +1,2606 @@
+<!-- =====================================================
+     TELURKITA PREMIUM V3
+     pages/piutang.html
+     BAGIAN 1
+     MODUL PIUTANG
+====================================================== -->
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Piutang | TelurKita Premium V3
+    </title>
+
+
+    <!-- =============================================
+         BOOTSTRAP
+    ============================================== -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+
+    <!-- =============================================
+         BOOTSTRAP ICONS
+    ============================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+
+    <!-- =============================================
+         CSS UTAMA TELURKITA
+    ============================================== -->
+
+    <link
+        rel="stylesheet"
+        href="../style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =================================================
+     APP CONTAINER
+================================================== -->
+
+<div class="app-container">
+
+
+    <!-- =================================================
+         SIDEBAR
+    ================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar">
+
+
+        <!-- =============================================
+             BRAND
+        ============================================== -->
+
+        <div class="sidebar-header">
+
+            <div class="brand-logo">
+
+                <i class="bi bi-egg-fill"></i>
+
+            </div>
+
+
+            <div class="brand-text">
+
+                <h4>
+                    TelurKita
+                </h4>
+
+                <small>
+                    Premium V3
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- =============================================
+             MENU
+        ============================================== -->
+
+        <nav class="sidebar-menu">
+
+
+            <!-- DASHBOARD -->
+
+            <a
+                href="../index.html"
+                class="menu-item">
+
+                <i class="bi bi-grid-1x2-fill"></i>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <!-- SUPPLIER -->
+
+            <a
+                href="supplier.html"
+                class="menu-item">
+
+                <i class="bi bi-truck"></i>
+
+                <span>
+                    Supplier
+                </span>
+
+            </a>
+
+
+            <!-- STOK -->
+
+            <a
+                href="stok.html"
+                class="menu-item">
+
+                <i class="bi bi-box-seam-fill"></i>
+
+                <span>
+                    Stok
+                </span>
+
+            </a>
+
+
+            <!-- PENJUALAN -->
+
+            <a
+                href="penjualan.html"
+                class="menu-item">
+
+                <i class="bi bi-cart-check-fill"></i>
+
+                <span>
+                    Penjualan
+                </span>
+
+            </a>
+
+
+            <!-- PENGELUARAN -->
+
+            <a
+                href="pengeluaran.html"
+                class="menu-item">
+
+                <i class="bi bi-wallet2"></i>
+
+                <span>
+                    Pengeluaran
+                </span>
+
+            </a>
+
+
+            <!-- PIUTANG -->
+
+            <a
+                href="piutang.html"
+                class="menu-item active">
+
+                <i class="bi bi-credit-card-fill"></i>
+
+                <span>
+                    Piutang
+                </span>
+
+            </a>
+
+
+            <!-- LAPORAN -->
+
+            <a
+                href="laporan.html"
+                class="menu-item">
+
+                <i class="bi bi-bar-chart-fill"></i>
+
+                <span>
+                    Laporan
+                </span>
+
+            </a>
+
+
+            <!-- PENGATURAN -->
+
+            <a
+                href="pengaturan.html"
+                class="menu-item">
+
+                <i class="bi bi-gear-fill"></i>
+
+                <span>
+                    Pengaturan
+                </span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- =============================================
+             SIDEBAR FOOTER
+        ============================================== -->
+
+        <div class="sidebar-footer">
+
+            <small>
+                TelurKita Premium V3
+            </small>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =================================================
+         MAIN CONTENT
+    ================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =============================================
+             TOPBAR
+        ============================================== -->
+
+        <header class="topbar">
+
+
+            <button
+                type="button"
+                class="btn btn-light"
+                id="btnToggleSidebar">
+
+                <i class="bi bi-list"></i>
+
+            </button>
+
+
+            <div class="topbar-title">
+
+                <h5 class="mb-0">
+
+                    Piutang
+
+                </h5>
+
+                <small class="text-muted">
+
+                    Manajemen piutang pelanggan
+
+                </small>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <span
+                    class="badge text-bg-success">
+
+                    <i class="bi bi-circle-fill"></i>
+
+                    Sistem Aktif
+
+                </span>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =============================================
+             PAGE HEADER
+        ============================================== -->
+
+        <section class="page-header">
+
+
+            <div>
+
+                <h2>
+
+                    Piutang Pelanggan
+
+                </h2>
+
+                <p class="text-muted mb-0">
+
+                    Kelola penjualan tempo,
+                    saldo piutang, dan pembayaran pelanggan.
+
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="btn btn-warning"
+                data-bs-toggle="modal"
+                data-bs-target="#modalPiutang">
+
+                <i class="bi bi-plus-lg"></i>
+
+                Tambah Piutang
+
+            </button>
+
+        </section>
+
+
+
+        <!-- =================================================
+             SUMMARY CARDS
+        ================================================== -->
+
+        <section class="row g-3 mt-2">
+
+
+            <!-- =============================================
+                 TOTAL PIUTANG
+            ============================================== -->
+
+            <div class="col-xl-4 col-md-6">
+
+                <div class="dashboard-card">
+
+
+                    <div class="card-icon">
+
+                        <i class="bi bi-credit-card-2-front-fill"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <small class="text-muted">
+
+                            Total Piutang
+
+                        </small>
+
+
+                        <h3
+                            id="totalPiutang">
+
+                            Rp0
+
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =============================================
+                 PIUTANG BELUM LUNAS
+            ============================================== -->
+
+            <div class="col-xl-4 col-md-6">
+
+                <div class="dashboard-card">
+
+
+                    <div class="card-icon">
+
+                        <i class="bi bi-hourglass-split"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <small class="text-muted">
+
+                            Belum Lunas
+
+                        </small>
+
+
+                        <h3
+                            id="piutangBelumLunas">
+
+                            Rp0
+
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =============================================
+                 PIUTANG LUNAS
+            ============================================== -->
+
+            <div class="col-xl-4 col-md-6">
+
+                <div class="dashboard-card">
+
+
+                    <div class="card-icon">
+
+                        <i class="bi bi-check-circle-fill"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <small class="text-muted">
+
+                            Sudah Lunas
+
+                        </small>
+
+
+                        <h3
+                            id="piutangLunas">
+
+                            Rp0
+
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             DAFTAR PIUTANG
+        ================================================== -->
+
+        <section class="dashboard-card-lg mt-4">
+
+
+            <!-- =============================================
+                 CARD HEADER
+            ============================================== -->
+
+            <div class="card-header">
+
+
+                <div>
+
+                    <h5 class="mb-1">
+
+                        <i class="bi bi-person-lines-fill"></i>
+
+                        Daftar Piutang
+
+                    </h5>
+
+
+                    <small class="text-muted">
+
+                        Daftar pelanggan yang memiliki
+                        transaksi piutang.
+
+                    </small>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="btn btn-warning"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalPiutang">
+
+                    <i class="bi bi-plus-circle"></i>
+
+                    Tambah
+
+                </button>
+
+            </div>
+
+
+
+            <!-- =============================================
+                 CARD BODY
+            ============================================== -->
+
+            <div class="card-body">
+
+
+                <!-- =========================================
+                     SEARCH & FILTER
+                ========================================== -->
+
+                <div class="row g-3 mb-3">
+
+
+                    <!-- SEARCH -->
+
+                    <div class="col-md-6">
+
+                        <div class="input-group">
+
+
+                            <span
+                                class="input-group-text">
+
+                                <i
+                                    class="bi bi-search">
+                                </i>
+
+                            </span>
+
+
+                            <input
+                                type="text"
+                                id="cariPiutang"
+                                class="form-control"
+                                placeholder="Cari nama pelanggan, nomor transaksi, atau nomor HP...">
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- STATUS -->
+
+                    <div class="col-md-3">
+
+                        <select
+                            id="filterStatusPiutang"
+                            class="form-select">
+
+                            <option value="">
+
+                                Semua Status
+
+                            </option>
+
+                            <option value="Belum Lunas">
+
+                                Belum Lunas
+
+                            </option>
+
+                            <option value="Sebagian">
+
+                                Dibayar Sebagian
+
+                            </option>
+
+                            <option value="Lunas">
+
+                                Lunas
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- SORT -->
+
+                    <div class="col-md-3">
+
+                        <select
+                            id="sortPiutang"
+                            class="form-select">
+
+                            <option value="terbaru">
+
+                                Terbaru
+
+                            </option>
+
+                            <option value="terlama">
+
+                                Terlama
+
+                            </option>
+
+                            <option value="terbesar">
+
+                                Piutang Terbesar
+
+                            </option>
+
+                            <option value="terkecil">
+
+                                Piutang Terkecil
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =========================================
+                     TABLE
+                ========================================== -->
+
+                <div class="table-responsive">
+
+                    <table
+                        class="table table-hover align-middle">
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    #
+                                </th>
+
+                                <th>
+                                    Tanggal
+                                </th>
+
+                                <th>
+                                    No. Transaksi
+                                </th>
+
+                                <th>
+                                    Pelanggan
+                                </th>
+
+                                <th class="text-center">
+                                    Rak
+                                </th>
+
+                                <th class="text-end">
+                                    Total
+                                </th>
+
+                                <th class="text-end">
+                                    Dibayar
+                                </th>
+
+                                <th class="text-end">
+                                    Sisa
+                                </th>
+
+                                <th class="text-center">
+                                    Status
+                                </th>
+
+                                <th class="text-center">
+                                    Aksi
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="piutangTable">
+
+
+                            <tr>
+
+                                <td
+                                    colspan="10"
+                                    class="text-center py-5 text-muted">
+
+
+                                    <i
+                                        class="bi bi-credit-card fs-1 d-block mb-3">
+                                    </i>
+
+
+                                    Belum ada data piutang.
+
+
+                                </td>
+
+                            </tr>
+
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- =====================================================
+     TELURKITA PREMIUM V3
+     pages/piutang.html
+     BAGIAN 2
+     MODAL TAMBAH / EDIT PIUTANG
+====================================================== -->
+
+
+<!-- =================================================
+     MODAL PIUTANG
+================================================== -->
+
+<div
+    class="modal fade"
+    id="modalPiutang"
+    tabindex="-1"
+    aria-labelledby="modalPiutangLabel"
+    aria-hidden="true">
+
+    <div
+        class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content">
+
+
+            <!-- =========================================
+                 MODAL HEADER
+            ========================================== -->
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h5
+                        class="modal-title"
+                        id="modalPiutangLabel">
+
+                        <i class="bi bi-credit-card-fill"></i>
+
+                        Tambah Piutang
+
+                    </h5>
+
+                    <small class="text-muted">
+
+                        Catat transaksi penjualan
+                        dengan pembayaran tempo.
+
+                    </small>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Tutup">
+                </button>
+
+            </div>
+
+
+
+            <!-- =========================================
+                 MODAL BODY
+            ========================================== -->
+
+            <div class="modal-body">
+
+                <form
+                    id="formPiutang"
+                    autocomplete="off">
+
+
+                    <!-- =================================
+                         ID TERSEMBUNYI
+                    ================================== -->
+
+                    <input
+                        type="hidden"
+                        id="piutangId">
+
+
+
+                    <!-- =================================
+                         BARIS 1
+                    ================================== -->
+
+                    <div class="row g-3">
+
+
+                        <!-- TANGGAL -->
+
+                        <div class="col-md-6">
+
+                            <label
+                                for="tanggalPiutang"
+                                class="form-label">
+
+                                Tanggal
+
+                                <span class="text-danger">
+                                    *
+                                </span>
+
+                            </label>
+
+
+                            <input
+                                type="date"
+                                id="tanggalPiutang"
+                                class="form-control"
+                                required>
+
+                        </div>
+
+
+
+                        <!-- NOMOR TRANSAKSI -->
+
+                        <div class="col-md-6">
+
+                            <label
+                                for="nomorPiutang"
+                                class="form-label">
+
+                                Nomor Transaksi
+
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="nomorPiutang"
+                                class="form-control"
+                                placeholder="Otomatis">
+
+                            <div class="form-text">
+
+                                Kosongkan jika ingin
+                                nomor dibuat otomatis.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         PELANGGAN
+                    ================================== -->
+
+                    <div class="mt-3">
+
+                        <label
+                            for="namaPelangganPiutang"
+                            class="form-label">
+
+                            Nama Pelanggan
+
+                            <span class="text-danger">
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="namaPelangganPiutang"
+                            class="form-control"
+                            placeholder="Masukkan nama pelanggan"
+                            required>
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         NOMOR HP
+                    ================================== -->
+
+                    <div class="mt-3">
+
+                        <label
+                            for="nomorHpPiutang"
+                            class="form-label">
+
+                            Nomor HP / WhatsApp
+
+                        </label>
+
+
+                        <input
+                            type="tel"
+                            id="nomorHpPiutang"
+                            class="form-control"
+                            placeholder="08xxxxxxxxxx">
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         JUMLAH RAK
+                    ================================== -->
+
+                    <div class="mt-3">
+
+                        <label
+                            for="jumlahRakPiutang"
+                            class="form-label">
+
+                            Jumlah Rak
+
+                            <span class="text-danger">
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <div class="input-group">
+
+                            <input
+                                type="number"
+                                id="jumlahRakPiutang"
+                                class="form-control"
+                                min="1"
+                                step="1"
+                                placeholder="0"
+                                required>
+
+
+                            <span
+                                class="input-group-text">
+
+                                Rak
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="form-text">
+
+                            Penjualan TelurKita
+                            menggunakan satuan <strong>rak</strong>.
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         HARGA PER RAK
+                    ================================== -->
+
+                    <div class="mt-3">
+
+                        <label
+                            for="hargaRakPiutang"
+                            class="form-label">
+
+                            Harga per Rak
+
+                            <span class="text-danger">
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <div class="input-group">
+
+                            <span
+                                class="input-group-text">
+
+                                Rp
+
+                            </span>
+
+
+                            <input
+                                type="number"
+                                id="hargaRakPiutang"
+                                class="form-control"
+                                min="1"
+                                step="1"
+                                placeholder="0"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         TOTAL TRANSAKSI
+                    ================================== -->
+
+                    <div class="alert alert-primary mt-3 mb-0">
+
+                        <div
+                            class="d-flex
+                                   justify-content-between
+                                   align-items-center">
+
+                            <div>
+
+                                <small class="text-muted">
+
+                                    Total Penjualan
+
+                                </small>
+
+
+                                <h4
+                                    class="mb-0"
+                                    id="totalPiutangForm">
+
+                                    Rp0
+
+                                </h4>
+
+                            </div>
+
+
+                            <i
+                                class="bi bi-calculator-fill fs-2">
+                            </i>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         PEMBAYARAN AWAL
+                    ================================== -->
+
+                    <div class="mt-3">
+
+                        <label
+                            for="dibayarPiutang"
+                            class="form-label">
+
+                            Pembayaran Awal
+
+                        </label>
+
+
+                        <div class="input-group">
+
+                            <span
+                                class="input-group-text">
+
+                                Rp
+
+                            </span>
+
+
+                            <input
+                                type="number"
+                                id="dibayarPiutang"
+                                class="form-control"
+                                min="0"
+                                step="1"
+                                value="0"
+                                placeholder="0">
+
+                        </div>
+
+
+                        <div class="form-text">
+
+                            Isi Rp0 jika pelanggan
+                            belum membayar.
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         SISA PIUTANG
+                    ================================== -->
+
+                    <div class="alert alert-warning mt-3 mb-0">
+
+                        <div
+                            class="d-flex
+                                   justify-content-between
+                                   align-items-center">
+
+                            <div>
+
+                                <small class="text-muted">
+
+                                    Sisa Piutang
+
+                                </small>
+
+
+                                <h4
+                                    class="mb-0"
+                                    id="sisaPiutangForm">
+
+                                    Rp0
+
+                                </h4>
+
+                            </div>
+
+
+                            <i
+                                class="bi bi-hourglass-split fs-2">
+                            </i>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         METODE PEMBAYARAN
+                    ================================== -->
+
+                    <div class="mt-3">
+
+                        <label
+                            for="metodePembayaranPiutang"
+                            class="form-label">
+
+                            Metode Pembayaran Awal
+
+                        </label>
+
+
+                        <select
+                            id="metodePembayaranPiutang"
+                            class="form-select">
+
+                            <option value="Tunai">
+
+                                Tunai
+
+                            </option>
+
+                            <option value="Transfer">
+
+                                Transfer
+
+                            </option>
+
+                            <option value="Kas Usaha">
+
+                                Kas Usaha
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         JATUH TEMPO
+                    ================================== -->
+
+                    <div class="mt-3">
+
+                        <label
+                            for="jatuhTempoPiutang"
+                            class="form-label">
+
+                            Jatuh Tempo
+
+                        </label>
+
+
+                        <input
+                            type="date"
+                            id="jatuhTempoPiutang"
+                            class="form-control">
+
+
+                        <div class="form-text">
+
+                            Opsional. Isi jika pelanggan
+                            memiliki batas pembayaran.
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         CATATAN
+                    ================================== -->
+
+                    <div class="mt-3">
+
+                        <label
+                            for="catatanPiutang"
+                            class="form-label">
+
+                            Catatan
+
+                        </label>
+
+
+                        <textarea
+                            id="catatanPiutang"
+                            class="form-control"
+                            rows="3"
+                            placeholder="Catatan tambahan transaksi..."></textarea>
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         INFO STOK
+                    ================================== -->
+
+                    <div
+                        class="alert alert-info mt-4 mb-0">
+
+                        <i
+                            class="bi bi-info-circle-fill me-1">
+                        </i>
+
+                        Transaksi piutang merupakan
+                        transaksi penjualan. Jumlah stok
+                        akan menggunakan satuan
+                        <strong>rak</strong> sesuai sistem
+                        Penjualan TelurKita.
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+
+            <!-- =========================================
+                 MODAL FOOTER
+            ========================================== -->
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+
+                    <i class="bi bi-x-lg"></i>
+
+                    Batal
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="btn btn-warning"
+                    id="btnSimpanPiutang">
+
+                    <i class="bi bi-check-lg"></i>
+
+                    Simpan Piutang
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- =====================================================
+     TELURKITA PREMIUM V3
+     pages/piutang.html
+     BAGIAN 3
+     DETAIL PEMBAYARAN & MODAL PELUNASAN
+====================================================== -->
+
+
+<!-- =================================================
+     MODAL DETAIL PIUTANG
+================================================== -->
+
+<div
+    class="modal fade"
+    id="modalDetailPiutang"
+    tabindex="-1"
+    aria-labelledby="modalDetailPiutangLabel"
+    aria-hidden="true">
+
+    <div
+        class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content">
+
+
+            <!-- HEADER -->
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h5
+                        class="modal-title"
+                        id="modalDetailPiutangLabel">
+
+                        <i class="bi bi-receipt-cutoff"></i>
+
+                        Detail Piutang
+
+                    </h5>
+
+                    <small class="text-muted">
+
+                        Informasi lengkap transaksi pelanggan
+
+                    </small>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Tutup">
+                </button>
+
+            </div>
+
+
+
+            <!-- BODY -->
+
+            <div class="modal-body">
+
+
+                <!-- ID TRANSAKSI -->
+
+                <input
+                    type="hidden"
+                    id="detailPiutangId">
+
+
+                <!-- =====================================
+                     INFORMASI TRANSAKSI
+                ====================================== -->
+
+                <div class="row g-3">
+
+
+                    <div class="col-md-6">
+
+                        <div class="border rounded-3 p-3 h-100">
+
+                            <small class="text-muted">
+                                Nomor Transaksi
+                            </small>
+
+                            <div
+                                class="fw-semibold"
+                                id="detailNomorPiutang">
+
+                                -
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <div class="border rounded-3 p-3 h-100">
+
+                            <small class="text-muted">
+                                Tanggal
+                            </small>
+
+                            <div
+                                class="fw-semibold"
+                                id="detailTanggalPiutang">
+
+                                -
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <div class="border rounded-3 p-3 h-100">
+
+                            <small class="text-muted">
+                                Pelanggan
+                            </small>
+
+                            <div
+                                class="fw-semibold"
+                                id="detailNamaPelanggan">
+
+                                -
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <div class="border rounded-3 p-3 h-100">
+
+                            <small class="text-muted">
+                                Nomor HP / WhatsApp
+                            </small>
+
+                            <div
+                                class="fw-semibold"
+                                id="detailNomorHp">
+
+                                -
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =====================================
+                     RINGKASAN PENJUALAN
+                ====================================== -->
+
+                <div
+                    class="card border-0 bg-light mt-4">
+
+                    <div class="card-body">
+
+                        <h6 class="fw-semibold mb-3">
+
+                            <i class="bi bi-cart-check-fill me-1"></i>
+
+                            Ringkasan Penjualan
+
+                        </h6>
+
+
+                        <div class="row g-3">
+
+
+                            <div class="col-md-4">
+
+                                <small class="text-muted">
+                                    Jumlah
+                                </small>
+
+                                <h5
+                                    class="mb-0"
+                                    id="detailJumlahRak">
+
+                                    0 Rak
+
+                                </h5>
+
+                            </div>
+
+
+                            <div class="col-md-4">
+
+                                <small class="text-muted">
+                                    Harga / Rak
+                                </small>
+
+                                <h5
+                                    class="mb-0"
+                                    id="detailHargaRak">
+
+                                    Rp0
+
+                                </h5>
+
+                            </div>
+
+
+                            <div class="col-md-4">
+
+                                <small class="text-muted">
+                                    Total
+                                </small>
+
+                                <h5
+                                    class="mb-0"
+                                    id="detailTotalPiutang">
+
+                                    Rp0
+
+                                </h5>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =====================================
+                     STATUS PEMBAYARAN
+                ====================================== -->
+
+                <div
+                    class="row g-3 mt-2">
+
+
+                    <div class="col-md-4">
+
+                        <div
+                            class="border rounded-3 p-3">
+
+                            <small class="text-muted">
+                                Total Transaksi
+                            </small>
+
+                            <h5
+                                id="detailTotalPembayaran"
+                                class="mb-0">
+
+                                Rp0
+
+                            </h5>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <div
+                            class="border rounded-3 p-3">
+
+                            <small class="text-muted">
+                                Sudah Dibayar
+                            </small>
+
+                            <h5
+                                id="detailSudahDibayar"
+                                class="mb-0">
+
+                                Rp0
+
+                            </h5>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <div
+                            class="border rounded-3 p-3">
+
+                            <small class="text-muted">
+                                Sisa Piutang
+                            </small>
+
+                            <h5
+                                id="detailSisaPiutang"
+                                class="mb-0">
+
+                                Rp0
+
+                            </h5>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- STATUS -->
+
+                <div
+                    class="text-center mt-4">
+
+                    <span
+                        id="detailStatusPiutang"
+                        class="badge rounded-pill text-bg-warning px-3 py-2">
+
+                        Belum Lunas
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- =====================================
+                     JATUH TEMPO
+                ====================================== -->
+
+                <div
+                    class="alert alert-warning mt-4 mb-0"
+                    id="detailJatuhTempoContainer">
+
+                    <div class="d-flex align-items-center">
+
+                        <i
+                            class="bi bi-calendar-event-fill fs-4 me-3">
+                        </i>
+
+                        <div>
+
+                            <small class="text-muted">
+                                Jatuh Tempo
+                            </small>
+
+                            <div
+                                class="fw-semibold"
+                                id="detailJatuhTempo">
+
+                                -
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =====================================
+                     CATATAN
+                ====================================== -->
+
+                <div
+                    class="mt-4"
+                    id="detailCatatanContainer">
+
+                    <small class="text-muted">
+                        Catatan
+                    </small>
+
+                    <div
+                        class="border rounded-3 p-3 mt-1"
+                        id="detailCatatan">
+
+                        -
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =====================================
+                     RIWAYAT PEMBAYARAN
+                ====================================== -->
+
+                <div class="mt-4">
+
+                    <h6 class="fw-semibold mb-3">
+
+                        <i class="bi bi-clock-history me-1"></i>
+
+                        Riwayat Pembayaran
+
+                    </h6>
+
+
+                    <div
+                        class="table-responsive">
+
+                        <table
+                            class="table table-sm align-middle">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Tanggal
+                                    </th>
+
+                                    <th>
+                                        Metode
+                                    </th>
+
+                                    <th>
+                                        Keterangan
+                                    </th>
+
+                                    <th class="text-end">
+                                        Nominal
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody
+                                id="riwayatPembayaranPiutang">
+
+                                <tr>
+
+                                    <td
+                                        colspan="4"
+                                        class="text-center text-muted py-3">
+
+                                        Belum ada riwayat pembayaran.
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FOOTER -->
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+
+                    Tutup
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="btn btn-success"
+                    id="btnBayarPiutangDetail">
+
+                    <i class="bi bi-cash-coin"></i>
+
+                    Bayar Piutang
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =================================================
+     MODAL PEMBAYARAN PIUTANG
+================================================== -->
+
+<div
+    class="modal fade"
+    id="modalBayarPiutang"
+    tabindex="-1"
+    aria-labelledby="modalBayarPiutangLabel"
+    aria-hidden="true">
+
+    <div
+        class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+
+            <!-- HEADER -->
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h5
+                        class="modal-title"
+                        id="modalBayarPiutangLabel">
+
+                        <i class="bi bi-cash-coin"></i>
+
+                        Pembayaran Piutang
+
+                    </h5>
+
+                    <small class="text-muted">
+
+                        Catat pembayaran dari pelanggan
+
+                    </small>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Tutup">
+                </button>
+
+            </div>
+
+
+
+            <!-- BODY -->
+
+            <div class="modal-body">
+
+
+                <input
+                    type="hidden"
+                    id="bayarPiutangId">
+
+
+                <!-- =====================================
+                     INFORMASI PELANGGAN
+                ====================================== -->
+
+                <div
+                    class="alert alert-light border">
+
+                    <div class="d-flex align-items-center">
+
+                        <div
+                            class="rounded-circle bg-warning-subtle
+                                   d-flex align-items-center
+                                   justify-content-center"
+                            style="width:45px;height:45px;">
+
+                            <i
+                                class="bi bi-person-fill">
+                            </i>
+
+                        </div>
+
+
+                        <div class="ms-3">
+
+                            <div
+                                class="fw-semibold"
+                                id="bayarNamaPelanggan">
+
+                                -
+
+                            </div>
+
+                            <small
+                                class="text-muted"
+                                id="bayarNomorTransaksi">
+
+                                -
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =====================================
+                     SISA SAAT INI
+                ====================================== -->
+
+                <div
+                    class="text-center mb-4">
+
+                    <small class="text-muted">
+
+                        Sisa Piutang Saat Ini
+
+                    </small>
+
+
+                    <h2
+                        class="fw-bold"
+                        id="bayarSisaPiutang">
+
+                        Rp0
+
+                    </h2>
+
+                </div>
+
+
+
+                <!-- =====================================
+                     TANGGAL PEMBAYARAN
+                ====================================== -->
+
+                <div class="mb-3">
+
+                    <label
+                        for="tanggalPembayaranPiutang"
+                        class="form-label">
+
+                        Tanggal Pembayaran
+
+                        <span class="text-danger">
+                            *
+                        </span>
+
+                    </label>
+
+
+                    <input
+                        type="date"
+                        id="tanggalPembayaranPiutang"
+                        class="form-control"
+                        required>
+
+                </div>
+
+
+
+                <!-- =====================================
+                     NOMINAL PEMBAYARAN
+                ====================================== -->
+
+                <div class="mb-3">
+
+                    <label
+                        for="nominalPembayaranPiutang"
+                        class="form-label">
+
+                        Nominal Pembayaran
+
+                        <span class="text-danger">
+                            *
+                        </span>
+
+                    </label>
+
+
+                    <div class="input-group">
+
+                        <span
+                            class="input-group-text">
+
+                            Rp
+
+                        </span>
+
+
+                        <input
+                            type="number"
+                            id="nominalPembayaranPiutang"
+                            class="form-control"
+                            min="1"
+                            step="1"
+                            placeholder="0"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =====================================
+                     METODE
+                ====================================== -->
+
+                <div class="mb-3">
+
+                    <label
+                        for="metodePembayaranPelunasan"
+                        class="form-label">
+
+                        Metode Pembayaran
+
+                        <span class="text-danger">
+                            *
+                        </span>
+
+                    </label>
+
+
+                    <select
+                        id="metodePembayaranPelunasan"
+                        class="form-select">
+
+                        <option value="Tunai">
+
+                            Tunai
+
+                        </option>
+
+                        <option value="Transfer">
+
+                            Transfer
+
+                        </option>
+
+                        <option value="Kas Usaha">
+
+                            Kas Usaha
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- =====================================
+                     KETERANGAN
+                ====================================== -->
+
+                <div class="mb-3">
+
+                    <label
+                        for="keteranganPembayaranPiutang"
+                        class="form-label">
+
+                        Keterangan
+
+                    </label>
+
+
+                    <textarea
+                        id="keteranganPembayaranPiutang"
+                        class="form-control"
+                        rows="2"
+                        placeholder="Catatan pembayaran..."></textarea>
+
+                </div>
+
+
+
+                <!-- =====================================
+                     PREVIEW SISA
+                ====================================== -->
+
+                <div
+                    class="alert alert-success mb-0">
+
+                    <div
+                        class="d-flex
+                               justify-content-between
+                               align-items-center">
+
+                        <span>
+
+                            Sisa Setelah Pembayaran
+
+                        </span>
+
+
+                        <strong
+                            id="sisaSetelahPembayaran">
+
+                            Rp0
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FOOTER -->
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+
+                    Batal
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="btn btn-success"
+                    id="btnSimpanPembayaranPiutang">
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    Simpan Pembayaran
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =================================================
+     ALERT CONTAINER
+================================================== -->
+
+<div
+    id="alertPiutang"
+    class="position-fixed top-0 end-0 p-3"
+    style="z-index:1080;">
+</div>
+
+
+
+<!-- =================================================
+     JAVASCRIPT
+================================================== -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+<script
+    src="../script.js">
+</script>
+
+
+<script
+    src="../js/piutang.js">
+</script>
+
+
+<!-- =====================================================
+     TELURKITA PREMIUM V3
+     pages/piutang.html
+     BAGIAN 4 — FULL
+     RINGKASAN, FOOTER & SCRIPT
+====================================================== -->
+
+
+<!-- =================================================
+     RINGKASAN PIUTANG
+================================================== -->
+
+<section class="dashboard-card-lg mt-4">
+
+    <div class="card-header">
+
+        <div>
+
+            <h5 class="mb-1">
+
+                <i class="bi bi-graph-up-arrow"></i>
+
+                Ringkasan Piutang
+
+            </h5>
+
+            <small class="text-muted">
+
+                Ringkasan kondisi piutang pelanggan.
+
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="card-body">
+
+        <div class="row g-3">
+
+
+            <!-- =========================================
+                 JUMLAH TRANSAKSI
+            ========================================== -->
+
+            <div class="col-xl-3 col-md-6">
+
+                <div class="border rounded-3 p-3 h-100">
+
+                    <div class="d-flex
+                                justify-content-between
+                                align-items-center">
+
+                        <div>
+
+                            <small class="text-muted">
+
+                                Jumlah Transaksi
+
+                            </small>
+
+                            <h4
+                                id="ringkasanJumlahPiutang"
+                                class="mb-0 mt-1">
+
+                                0
+
+                            </h4>
+
+                        </div>
+
+
+                        <i
+                            class="bi bi-receipt fs-3">
+                        </i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================================
+                 TOTAL NILAI PIUTANG
+            ========================================== -->
+
+            <div class="col-xl-3 col-md-6">
+
+                <div class="border rounded-3 p-3 h-100">
+
+                    <div class="d-flex
+                                justify-content-between
+                                align-items-center">
+
+                        <div>
+
+                            <small class="text-muted">
+
+                                Total Nilai
+
+                            </small>
+
+                            <h4
+                                id="ringkasanTotalPiutang"
+                                class="mb-0 mt-1">
+
+                                Rp0
+
+                            </h4>
+
+                        </div>
+
+
+                        <i
+                            class="bi bi-cash-stack fs-3">
+                        </i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================================
+                 SUDAH DIBAYAR
+            ========================================== -->
+
+            <div class="col-xl-3 col-md-6">
+
+                <div class="border rounded-3 p-3 h-100">
+
+                    <div class="d-flex
+                                justify-content-between
+                                align-items-center">
+
+                        <div>
+
+                            <small class="text-muted">
+
+                                Sudah Dibayar
+
+                            </small>
+
+                            <h4
+                                id="ringkasanSudahDibayar"
+                                class="mb-0 mt-1">
+
+                                Rp0
+
+                            </h4>
+
+                        </div>
+
+
+                        <i
+                            class="bi bi-check-circle fs-3">
+                        </i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================================
+                 SISA PIUTANG
+            ========================================== -->
+
+            <div class="col-xl-3 col-md-6">
+
+                <div class="border rounded-3 p-3 h-100">
+
+                    <div class="d-flex
+                                justify-content-between
+                                align-items-center">
+
+                        <div>
+
+                            <small class="text-muted">
+
+                                Sisa Piutang
+
+                            </small>
+
+                            <h4
+                                id="ringkasanSisaPiutang"
+                                class="mb-0 mt-1">
+
+                                Rp0
+
+                            </h4>
+
+                        </div>
+
+
+                        <i
+                            class="bi bi-hourglass-split fs-3">
+                        </i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =================================================
+     EMPTY STATE
+================================================== -->
+
+<div
+    id="emptyPiutang"
+    class="text-center py-5 d-none">
+
+    <div
+        class="mb-3">
+
+        <i
+            class="bi bi-credit-card-2-front fs-1 text-muted">
+        </i>
+
+    </div>
+
+
+    <h5>
+
+        Belum Ada Piutang
+
+    </h5>
+
+
+    <p class="text-muted">
+
+        Belum terdapat transaksi piutang
+        pelanggan pada sistem.
+
+    </p>
+
+
+    <button
+        type="button"
+        class="btn btn-warning"
+        data-bs-toggle="modal"
+        data-bs-target="#modalPiutang">
+
+        <i class="bi bi-plus-lg"></i>
+
+        Tambah Piutang
+
+    </button>
+
+</div>
+
+
+
+<!-- =================================================
+     FOOTER
+================================================== -->
+
+<footer
+    class="mt-5 pb-4">
+
+    <div
+        class="border-top pt-3
+               d-flex
+               justify-content-between
+               align-items-center
+               flex-wrap
+               gap-2">
+
+        <small class="text-muted">
+
+            © 2026 TelurKita
+
+        </small>
+
+
+        <small class="text-muted">
+
+            Premium V3
+
+        </small>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =================================================
+     BOOTSTRAP JAVASCRIPT
+================================================== -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+
+<!-- =================================================
+     SCRIPT UTAMA TELURKITA
+================================================== -->
+
+<script
+    src="../script.js">
+</script>
+
+
+
+<!-- =================================================
+     SCRIPT PIUTANG
+================================================== -->
+
+<script
+    src="../js/piutang.js">
+</script>
+
+
+
+<!-- =================================================
+     SIDEBAR MOBILE
+================================================== -->
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        const toggle =
+            document.getElementById(
+                "btnToggleSidebar"
+            );
+
+        const sidebar =
+            document.getElementById(
+                "sidebar"
+            );
+
+
+        if (
+            toggle &&
+            sidebar
+        ) {
+
+            toggle.addEventListener(
+                "click",
+                function () {
+
+                    sidebar.classList.toggle(
+                        "show"
+                    );
+
+                }
+            );
+
+        }
+
+    }
+);
+
+</script>
+
+
+</main>
+
+
+</div>
+
+
+</body>
+
+</html>

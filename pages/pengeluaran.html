@@ -1,0 +1,1509 @@
+<!-- =====================================================
+     TELURKITA PREMIUM V3
+     pages/pengeluaran.html
+     BAGIAN 1
+====================================================== -->
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Pengeluaran | TelurKita Premium V3
+    </title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- CSS UTAMA -->
+    <link
+        rel="stylesheet"
+        href="../style.css">
+
+</head>
+
+
+<body>
+
+<!-- =====================================================
+     APP CONTAINER
+====================================================== -->
+
+<div class="app-container">
+
+
+    <!-- =================================================
+         SIDEBAR
+    ================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar">
+
+        <div class="sidebar-header">
+
+            <div class="brand-logo">
+
+                <i class="bi bi-egg-fill"></i>
+
+            </div>
+
+            <div class="brand-text">
+
+                <h4>
+                    TelurKita
+                </h4>
+
+                <small>
+                    Premium V3
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- MENU -->
+
+        <nav class="sidebar-menu">
+
+            <a
+                href="../index.html"
+                class="menu-item">
+
+                <i class="bi bi-grid-1x2-fill"></i>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <a
+                href="supplier.html"
+                class="menu-item">
+
+                <i class="bi bi-truck"></i>
+
+                <span>
+                    Supplier
+                </span>
+
+            </a>
+
+
+            <a
+                href="stok.html"
+                class="menu-item">
+
+                <i class="bi bi-box-seam-fill"></i>
+
+                <span>
+                    Stok
+                </span>
+
+            </a>
+
+
+            <a
+                href="penjualan.html"
+                class="menu-item">
+
+                <i class="bi bi-cart-check-fill"></i>
+
+                <span>
+                    Penjualan
+                </span>
+
+            </a>
+
+
+            <a
+                href="pengeluaran.html"
+                class="menu-item active">
+
+                <i class="bi bi-wallet2"></i>
+
+                <span>
+                    Pengeluaran
+                </span>
+
+            </a>
+
+
+            <a
+                href="piutang.html"
+                class="menu-item">
+
+                <i class="bi bi-credit-card-fill"></i>
+
+                <span>
+                    Piutang
+                </span>
+
+            </a>
+
+
+            <a
+                href="laporan.html"
+                class="menu-item">
+
+                <i class="bi bi-bar-chart-fill"></i>
+
+                <span>
+                    Laporan
+                </span>
+
+            </a>
+
+
+            <a
+                href="pengaturan.html"
+                class="menu-item">
+
+                <i class="bi bi-gear-fill"></i>
+
+                <span>
+                    Pengaturan
+                </span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- SIDEBAR FOOTER -->
+
+        <div class="sidebar-footer">
+
+            <small>
+                TelurKita Premium V3
+            </small>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =================================================
+         MAIN CONTENT
+    ================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =============================================
+             TOPBAR
+        ============================================== -->
+
+        <header class="topbar">
+
+            <button
+                type="button"
+                class="btn btn-light"
+                id="btnToggleSidebar">
+
+                <i class="bi bi-list"></i>
+
+            </button>
+
+
+            <div class="topbar-title">
+
+                <h5 class="mb-0">
+
+                    Pengeluaran
+
+                </h5>
+
+                <small class="text-muted">
+
+                    Manajemen biaya operasional
+
+                </small>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <span
+                    class="badge text-bg-success">
+
+                    <i class="bi bi-circle-fill"></i>
+
+                    Sistem Aktif
+
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- =============================================
+             PAGE HEADER
+        ============================================== -->
+
+        <section class="page-header">
+
+            <div>
+
+                <h2>
+
+                    Pengeluaran Operasional
+
+                </h2>
+
+                <p class="text-muted mb-0">
+
+                    Catat dan pantau seluruh pengeluaran
+                    usaha TelurKita.
+
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="btn btn-warning"
+                data-bs-toggle="modal"
+                data-bs-target="#modalPengeluaran">
+
+                <i class="bi bi-plus-lg"></i>
+
+                Tambah Pengeluaran
+
+            </button>
+
+        </section>
+
+
+        <!-- =============================================
+             SUMMARY CARD
+        ============================================== -->
+
+        <section class="row g-3 mt-2">
+
+
+            <!-- TOTAL PENGELUARAN -->
+
+            <div class="col-xl-4 col-md-6">
+
+                <div class="dashboard-card">
+
+                    <div class="card-icon">
+
+                        <i class="bi bi-wallet2"></i>
+
+                    </div>
+
+                    <div>
+
+                        <small class="text-muted">
+
+                            Total Pengeluaran
+
+                        </small>
+
+                        <h3
+                            id="totalPengeluaran">
+
+                            Rp0
+
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PENGELUARAN BULAN INI -->
+
+            <div class="col-xl-4 col-md-6">
+
+                <div class="dashboard-card">
+
+                    <div class="card-icon">
+
+                        <i class="bi bi-calendar-month"></i>
+
+                    </div>
+
+                    <div>
+
+                        <small class="text-muted">
+
+                            Bulan Ini
+
+                        </small>
+
+                        <h3
+                            id="pengeluaranBulanIni">
+
+                            Rp0
+
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- JUMLAH TRANSAKSI -->
+
+            <div class="col-xl-4 col-md-6">
+
+                <div class="dashboard-card">
+
+                    <div class="card-icon">
+
+                        <i class="bi bi-receipt"></i>
+
+                    </div>
+
+                    <div>
+
+                        <small class="text-muted">
+
+                            Jumlah Transaksi
+
+                        </small>
+
+                        <h3
+                            id="jumlahPengeluaran">
+
+                            0
+
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =============================================
+             AREA TRANSAKSI
+        ============================================== -->
+
+        <section class="dashboard-card-lg mt-4">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h5 class="mb-1">
+
+                        <i class="bi bi-wallet-fill"></i>
+
+                        Riwayat Pengeluaran
+
+                    </h5>
+
+                    <small class="text-muted">
+
+                        Seluruh biaya yang tercatat
+                        dalam sistem.
+
+                    </small>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="btn btn-warning"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalPengeluaran">
+
+                    <i class="bi bi-plus-circle"></i>
+
+                    Tambah
+
+                </button>
+
+            </div>
+
+
+            <div class="card-body">
+
+                <!-- =====================================
+                     SEARCH
+                ====================================== -->
+
+                <div class="row g-3 mb-3">
+
+                    <div class="col-md-8">
+
+                        <div class="input-group">
+
+                            <span
+                                class="input-group-text">
+
+                                <i
+                                    class="bi bi-search">
+                                </i>
+
+                            </span>
+
+                            <input
+                                type="text"
+                                id="cariPengeluaran"
+                                class="form-control"
+                                placeholder="Cari keterangan, kategori, atau nomor transaksi...">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <select
+                            id="filterKategori"
+                            class="form-select">
+
+                            <option value="">
+
+                                Semua Kategori
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =====================================
+                     TABLE
+                ====================================== -->
+
+                <div class="table-responsive">
+
+                    <table
+                        class="table table-hover align-middle">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    #
+                                </th>
+
+                                <th>
+                                    Tanggal
+                                </th>
+
+                                <th>
+                                    Nomor
+                                </th>
+
+                                <th>
+                                    Kategori
+                                </th>
+
+                                <th>
+                                    Keterangan
+                                </th>
+
+                                <th class="text-end">
+                                    Nominal
+                                </th>
+
+                                <th class="text-center">
+                                    Pembayaran
+                                </th>
+
+                                <th class="text-center">
+                                    Aksi
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody
+                            id="pengeluaranTable">
+
+                            <tr>
+
+                                <td
+                                    colspan="8"
+                                    class="text-center py-5 text-muted">
+
+                                    <i
+                                        class="bi bi-wallet2 fs-1 d-block mb-3">
+                                    </i>
+
+                                    Belum ada data
+                                    pengeluaran.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- =====================================================
+     TELURKITA PREMIUM V3
+     pages/pengeluaran.html
+     BAGIAN 2
+     MODAL TAMBAH / EDIT PENGELUARAN
+====================================================== -->
+
+
+<!-- =============================================
+     MODAL PENGELUARAN
+============================================== -->
+
+<div
+    class="modal fade"
+    id="modalPengeluaran"
+    tabindex="-1"
+    aria-labelledby="modalPengeluaranLabel"
+    aria-hidden="true">
+
+    <div
+        class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content">
+
+
+            <!-- =====================================
+                 MODAL HEADER
+            ====================================== -->
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h5
+                        class="modal-title"
+                        id="modalPengeluaranLabel">
+
+                        <i class="bi bi-wallet-fill"></i>
+
+                        Tambah Pengeluaran
+
+                    </h5>
+
+                    <small class="text-muted">
+
+                        Catat biaya operasional TelurKita
+
+                    </small>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Tutup">
+                </button>
+
+            </div>
+
+
+            <!-- =====================================
+                 MODAL BODY
+            ====================================== -->
+
+            <div class="modal-body">
+
+                <form
+                    id="formPengeluaran"
+                    autocomplete="off">
+
+
+                    <!-- =================================
+                         ID TERSEMBUNYI
+                    ================================== -->
+
+                    <input
+                        type="hidden"
+                        id="pengeluaranId">
+
+
+                    <!-- =================================
+                         BARIS 1
+                    ================================== -->
+
+                    <div class="row g-3">
+
+
+                        <!-- TANGGAL -->
+
+                        <div class="col-md-6">
+
+                            <label
+                                for="tanggalPengeluaran"
+                                class="form-label">
+
+                                Tanggal
+                                <span class="text-danger">
+                                    *
+                                </span>
+
+                            </label>
+
+                            <input
+                                type="date"
+                                id="tanggalPengeluaran"
+                                class="form-control"
+                                required>
+
+                        </div>
+
+
+                        <!-- NOMOR TRANSAKSI -->
+
+                        <div class="col-md-6">
+
+                            <label
+                                for="nomorPengeluaran"
+                                class="form-label">
+
+                                Nomor Transaksi
+
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nomorPengeluaran"
+                                class="form-control"
+                                placeholder="Otomatis">
+
+                            <div class="form-text">
+
+                                Kosongkan untuk membuat nomor
+                                otomatis.
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- =================================
+                         KATEGORI
+                    ================================== -->
+
+                    <div class="mt-3">
+
+                        <label
+                            for="kategoriPengeluaran"
+                            class="form-label">
+
+                            Kategori Pengeluaran
+
+                            <span class="text-danger">
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <select
+                            id="kategoriPengeluaran"
+                            class="form-select"
+                            required>
+
+                            <option value="">
+
+                                -- Pilih Kategori --
+
+                            </option>
+
+                            <option value="Operasional">
+
+                                Operasional
+
+                            </option>
+
+                            <option value="Transportasi">
+
+                                Transportasi
+
+                            </option>
+
+                            <option value="BBM">
+
+                                BBM / Bahan Bakar
+
+                            </option>
+
+                            <option value="Listrik">
+
+                                Listrik
+
+                            </option>
+
+                            <option value="Air">
+
+                                Air
+
+                            </option>
+
+                            <option value="Telekomunikasi">
+
+                                Internet / Pulsa
+
+                            </option>
+
+                            <option value="Perawatan">
+
+                                Perawatan
+
+                            </option>
+
+                            <option value="Peralatan">
+
+                                Peralatan
+
+                            </option>
+
+                            <option value="Administrasi">
+
+                                Administrasi
+
+                            </option>
+
+                            <option value="Lainnya">
+
+                                Lainnya
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- =================================
+                         KETERANGAN
+                    ================================== -->
+
+                    <div class="mt-3">
+
+                        <label
+                            for="keteranganPengeluaran"
+                            class="form-label">
+
+                            Keterangan
+
+                            <span class="text-danger">
+                                *
+                            </span>
+
+                        </label>
+
+                        <textarea
+                            id="keteranganPengeluaran"
+                            class="form-control"
+                            rows="3"
+                            placeholder="Contoh: BBM kendaraan untuk pengambilan telur dari supplier..."
+                            required></textarea>
+
+                    </div>
+
+
+                    <!-- =================================
+                         NOMINAL
+                    ================================== -->
+
+                    <div class="mt-3">
+
+                        <label
+                            for="nominalPengeluaran"
+                            class="form-label">
+
+                            Nominal Pengeluaran
+
+                            <span class="text-danger">
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <div class="input-group">
+
+                            <span
+                                class="input-group-text">
+
+                                Rp
+
+                            </span>
+
+                            <input
+                                type="number"
+                                id="nominalPengeluaran"
+                                class="form-control form-control-lg"
+                                min="1"
+                                step="1"
+                                placeholder="0"
+                                required>
+
+                        </div>
+
+                        <div
+                            class="form-text">
+
+                            Masukkan nominal dalam Rupiah.
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================
+                         METODE PEMBAYARAN
+                    ================================== -->
+
+                    <div class="mt-3">
+
+                        <label
+                            for="metodePembayaranPengeluaran"
+                            class="form-label">
+
+                            Metode Pembayaran
+
+                            <span class="text-danger">
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <select
+                            id="metodePembayaranPengeluaran"
+                            class="form-select"
+                            required>
+
+                            <option value="Tunai">
+
+                                Tunai
+
+                            </option>
+
+                            <option value="Transfer">
+
+                                Transfer
+
+                            </option>
+
+                            <option value="Kas Usaha">
+
+                                Kas Usaha
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- =================================
+                         PREVIEW NOMINAL
+                    ================================== -->
+
+                    <div
+                        class="alert alert-warning mt-4 mb-0">
+
+                        <div
+                            class="d-flex
+                                   justify-content-between
+                                   align-items-center">
+
+                            <div>
+
+                                <small
+                                    class="text-muted">
+
+                                    Total Pengeluaran
+
+                                </small>
+
+                                <div>
+
+                                    <strong
+                                        id="previewNominalPengeluaran">
+
+                                        Rp0
+
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <i
+                                class="bi bi-wallet2 fs-2">
+                            </i>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================
+                         CATATAN SISTEM
+                    ================================== -->
+
+                    <div
+                        class="alert alert-info mt-3 mb-0">
+
+                        <i
+                            class="bi bi-info-circle-fill">
+                        </i>
+
+                        Pengeluaran yang disimpan akan
+                        masuk ke perhitungan laporan
+                        keuangan dan laba-rugi TelurKita.
+
+                    </div>
+
+
+                </form>
+
+            </div>
+
+
+            <!-- =====================================
+                 MODAL FOOTER
+            ====================================== -->
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+
+                    <i class="bi bi-x-lg"></i>
+
+                    Batal
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="btn btn-warning"
+                    id="btnSimpanPengeluaran">
+
+                    <i class="bi bi-check-lg"></i>
+
+                    Simpan Pengeluaran
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- =====================================================
+     TELURKITA PREMIUM V3
+     pages/pengeluaran.html
+     BAGIAN 3 — FINAL
+====================================================== -->
+
+
+<!-- =============================================
+     FILTER PENGELUARAN
+============================================== -->
+
+<section class="dashboard-card-lg mt-4">
+
+    <div class="card-header">
+
+        <div>
+
+            <h5 class="mb-1">
+
+                <i class="bi bi-funnel-fill"></i>
+
+                Filter Pengeluaran
+
+            </h5>
+
+            <small class="text-muted">
+
+                Filter berdasarkan periode dan kategori.
+
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="card-body">
+
+        <div class="row g-3">
+
+
+            <!-- TANGGAL MULAI -->
+
+            <div class="col-md-4">
+
+                <label
+                    for="filterTanggalMulaiPengeluaran"
+                    class="form-label">
+
+                    Tanggal Mulai
+
+                </label>
+
+                <input
+                    type="date"
+                    id="filterTanggalMulaiPengeluaran"
+                    class="form-control">
+
+            </div>
+
+
+            <!-- TANGGAL AKHIR -->
+
+            <div class="col-md-4">
+
+                <label
+                    for="filterTanggalAkhirPengeluaran"
+                    class="form-label">
+
+                    Tanggal Akhir
+
+                </label>
+
+                <input
+                    type="date"
+                    id="filterTanggalAkhirPengeluaran"
+                    class="form-control">
+
+            </div>
+
+
+            <!-- KATEGORI -->
+
+            <div class="col-md-4">
+
+                <label
+                    for="filterKategoriPengeluaran"
+                    class="form-label">
+
+                    Kategori
+
+                </label>
+
+                <select
+                    id="filterKategoriPengeluaran"
+                    class="form-select">
+
+                    <option value="">
+
+                        Semua Kategori
+
+                    </option>
+
+                    <option value="Operasional">
+
+                        Operasional
+
+                    </option>
+
+                    <option value="Transportasi">
+
+                        Transportasi
+
+                    </option>
+
+                    <option value="BBM">
+
+                        BBM / Bahan Bakar
+
+                    </option>
+
+                    <option value="Listrik">
+
+                        Listrik
+
+                    </option>
+
+                    <option value="Air">
+
+                        Air
+
+                    </option>
+
+                    <option value="Telekomunikasi">
+
+                        Internet / Pulsa
+
+                    </option>
+
+                    <option value="Perawatan">
+
+                        Perawatan
+
+                    </option>
+
+                    <option value="Peralatan">
+
+                        Peralatan
+
+                    </option>
+
+                    <option value="Administrasi">
+
+                        Administrasi
+
+                    </option>
+
+                    <option value="Lainnya">
+
+                        Lainnya
+
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- BUTTON FILTER -->
+
+        <div class="d-flex gap-2 mt-3">
+
+            <button
+                type="button"
+                id="btnFilterPengeluaran"
+                class="btn btn-warning">
+
+                <i class="bi bi-search"></i>
+
+                Terapkan Filter
+
+            </button>
+
+
+            <button
+                type="button"
+                id="btnResetFilterPengeluaran"
+                class="btn btn-secondary">
+
+                <i class="bi bi-arrow-counterclockwise"></i>
+
+                Reset
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =============================================
+     RINGKASAN HASIL FILTER
+============================================== -->
+
+<section class="dashboard-card-lg mt-4">
+
+    <div class="card-header">
+
+        <div>
+
+            <h5 class="mb-1">
+
+                <i class="bi bi-bar-chart-fill"></i>
+
+                Ringkasan Pengeluaran
+
+            </h5>
+
+            <small class="text-muted">
+
+                Ringkasan mengikuti data yang sedang
+                ditampilkan.
+
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="card-body">
+
+        <div class="row g-3">
+
+
+            <!-- TOTAL -->
+
+            <div class="col-md-4">
+
+                <div class="summary-box">
+
+                    <small>
+
+                        Total Pengeluaran
+
+                    </small>
+
+                    <h3 id="ringkasanTotalPengeluaran">
+
+                        Rp0
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <!-- TRANSAKSI -->
+
+            <div class="col-md-4">
+
+                <div class="summary-box">
+
+                    <small>
+
+                        Jumlah Transaksi
+
+                    </small>
+
+                    <h3 id="ringkasanJumlahPengeluaran">
+
+                        0
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <!-- RATA-RATA -->
+
+            <div class="col-md-4">
+
+                <div class="summary-box">
+
+                    <small>
+
+                        Rata-rata / Transaksi
+
+                    </small>
+
+                    <h3 id="ringkasanRataPengeluaran">
+
+                        Rp0
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =============================================
+     INFORMASI SISTEM
+============================================== -->
+
+<section class="dashboard-card-lg mt-4">
+
+    <div class="card-header">
+
+        <h5 class="mb-0">
+
+            <i class="bi bi-info-circle-fill"></i>
+
+            Informasi Pengeluaran
+
+        </h5>
+
+    </div>
+
+
+    <div class="card-body">
+
+        <div class="row g-3">
+
+
+            <div class="col-md-4">
+
+                <div class="alert alert-warning mb-0">
+
+                    <strong>
+
+                        💰 Keuangan
+
+                    </strong>
+
+                    <br>
+
+                    Setiap pengeluaran tercatat sebagai
+                    biaya usaha.
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="alert alert-info mb-0">
+
+                    <strong>
+
+                        📊 Laporan
+
+                    </strong>
+
+                    <br>
+
+                    Data pengeluaran akan digunakan
+                    dalam laporan laba-rugi.
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="alert alert-success mb-0">
+
+                    <strong>
+
+                        📦 Stok
+
+                    </strong>
+
+                    <br>
+
+                    Pengeluaran tidak mengubah jumlah
+                    rak stok telur.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =============================================
+     FOOTER
+============================================== -->
+
+<footer class="footer mt-5">
+
+    <hr>
+
+    <div class="footer-content">
+
+        <p class="mb-1">
+
+            © 2026 TelurKita Premium V3
+
+        </p>
+
+        <small class="text-muted">
+
+            Sistem Manajemen Usaha Telur
+
+        </small>
+
+    </div>
+
+</footer>
+
+
+    </main>
+
+</div>
+
+
+<!-- =============================================
+     BOOTSTRAP JS
+============================================== -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+<!-- =============================================
+     SCRIPT UTAMA
+============================================== -->
+
+<script src="../script.js"></script>
+
+
+<!-- =============================================
+     SCRIPT PENGELUARAN
+============================================== -->
+
+<script src="../js/pengeluaran.js"></script>
+
+
+</body>
+
+</html>
