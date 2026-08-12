@@ -1,4 +1,4 @@
-/* =========================================================
+=========================================================
    TELURKITA PREMIUM V3
    js/laporan.js
    BAGIAN 1
@@ -909,7 +909,7 @@ function loadDataLaporan() {
 
 
     console.log(
-        "TelurKita Premium V3 — Data laporan dimuat:",
+        "TelurKita Premium V3 â Data laporan dimuat:",
         {
             penjualan:
                 laporanPenjualan.length,
@@ -973,7 +973,7 @@ function normalisasiPenjualanLaporan(item) {
 
     /*
      * Jika total belum tersedia,
-     * hitung berdasarkan Rak × Harga/Rak.
+     * hitung berdasarkan Rak Ã Harga/Rak.
      */
 
     if (
@@ -3252,7 +3252,7 @@ function renderTabelLaporan() {
         "infoPaginationLaporan",
         `Menampilkan ${
             start + 1
-        }–${
+        }â${
             Math.min(
                 end,
                 laporanFilteredData.length
@@ -4014,7 +4014,7 @@ function renderPeriodeAktifLaporan() {
         element.textContent =
             `${formatTanggalLaporan(
                 mulai
-            )} – ${formatTanggalLaporan(
+            )} â ${formatTanggalLaporan(
                 akhir
             )}`;
 
@@ -4799,7 +4799,7 @@ function initLaporan() {
 
 
     console.log(
-        "TelurKita Premium V3 — Laporan siap."
+        "TelurKita Premium V3 â Laporan siap."
     );
 
 }
