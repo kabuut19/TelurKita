@@ -1,0 +1,2936 @@
+<!-- =========================================================
+     TELURKITA PREMIUM V3
+     pages/laporan.html
+     BAGIAN 1
+     HEADER & STRUKTUR UTAMA LAPORAN
+========================================================= -->
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="theme-color"
+        content="#0d6efd">
+
+    <title>
+        Laporan — TelurKita Premium V3
+    </title>
+
+
+    <!-- Bootstrap -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+
+    <!-- Bootstrap Icons -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet">
+
+
+    <!-- TelurKita Global Style -->
+
+    <link
+        rel="stylesheet"
+        href="../style.css">
+
+</head>
+
+
+<body>
+
+<div class="wrapper">
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">🥚</div>
+        <div>
+            <h3>TelurKita</h3>
+            <small>Premium V3</small>
+        </div>
+    </div>
+
+    <ul class="menu">
+
+        <li><a href="../index.html"><i class="bi bi-grid-fill"></i>Dashboard</a></li>
+        <li><a href="supplier.html"><i class="bi bi-truck"></i>Supplier</a></li>
+        <li><a href="stok.html"><i class="bi bi-box-seam-fill"></i>Stok</a></li>
+        <li><a href="pelanggan.html"><i class="bi bi-people-fill"></i>Pelanggan</a></li>
+        <li><a href="penjualan.html"><i class="bi bi-cart-fill"></i>Penjualan</a></li>
+        <li><a href="pengeluaran.html"><i class="bi bi-wallet2"></i>Pengeluaran</a></li>
+        <li><a href="piutang.html"><i class="bi bi-cash-stack"></i>Piutang</a></li>
+        <li><a href="laporan.html"><i class="bi bi-bar-chart-fill"></i>Laporan</a></li>
+        <li><a href="pengaturan.html"><i class="bi bi-gear-fill"></i>Pengaturan</a></li>
+
+    </ul>
+
+</aside>
+
+<main class="main-content">
+
+
+<div class="container-fluid px-0">
+
+
+    <!-- =====================================================
+         HEADER LAPORAN
+    ====================================================== -->
+
+    <header
+        class="tk-page-header
+               px-3 px-md-4
+               py-3
+               border-bottom">
+
+        <div
+            class="d-flex
+                   align-items-center
+                   justify-content-between
+                   gap-3">
+
+            <!-- KIRI -->
+
+            <div
+                class="d-flex
+                       align-items-center
+                       gap-3">
+
+                <a
+                    href="../index.html"
+                    class="btn btn-light
+                           border
+                           rounded-circle
+                           shadow-sm">
+
+                    <i
+                        class="bi bi-arrow-left">
+                    </i>
+
+                </a>
+
+
+                <div>
+
+                    <div
+                        class="d-flex
+                               align-items-center
+                               gap-2">
+
+                        <span
+                            class="badge
+                                   text-bg-primary
+                                   rounded-pill">
+
+                            <i
+                                class="bi bi-bar-chart-line-fill
+                                       me-1">
+                            </i>
+
+                            LAPORAN
+
+                        </span>
+
+                    </div>
+
+
+                    <h1
+                        class="h4
+                               fw-bold
+                               mb-0
+                               mt-1">
+
+                        Laporan TelurKita
+
+                    </h1>
+
+
+                    <small
+                        class="text-muted">
+
+                        Ringkasan aktivitas dan keuangan usaha
+
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- KANAN -->
+
+            <div
+                class="d-flex
+                       align-items-center
+                       gap-2">
+
+                <button
+                    type="button"
+                    id="btnRefreshLaporan"
+                    class="btn btn-light
+                           border
+                           shadow-sm">
+
+                    <i
+                        class="bi bi-arrow-clockwise">
+                    </i>
+
+                    <span
+                        class="d-none d-md-inline">
+
+                        Refresh
+
+                    </span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    id="btnExportLaporan"
+                    class="btn btn-primary
+                           shadow-sm">
+
+                    <i
+                        class="bi bi-download me-1">
+                    </i>
+
+                    <span
+                        class="d-none d-md-inline">
+
+                        Export
+
+                    </span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main
+        class="container-fluid
+               px-3 px-md-4
+               py-4">
+
+
+        <!-- =================================================
+             FILTER PERIODE
+        ================================================== -->
+
+        <section
+            class="card
+                   border-0
+                   shadow-sm
+                   rounded-4
+                   mb-4">
+
+            <div
+                class="card-body p-3 p-md-4">
+
+                <div
+                    class="row
+                           g-3
+                           align-items-end">
+
+
+                    <!-- TANGGAL MULAI -->
+
+                    <div
+                        class="col-12
+                               col-md-4
+                               col-lg-3">
+
+                        <label
+                            for="laporanTanggalMulai"
+                            class="form-label
+                                   fw-semibold">
+
+                            <i
+                                class="bi bi-calendar-event
+                                       me-1">
+                            </i>
+
+                            Tanggal Mulai
+
+                        </label>
+
+
+                        <input
+                            type="date"
+                            id="laporanTanggalMulai"
+                            class="form-control
+                                   form-control-lg">
+
+                    </div>
+
+
+
+                    <!-- TANGGAL AKHIR -->
+
+                    <div
+                        class="col-12
+                               col-md-4
+                               col-lg-3">
+
+                        <label
+                            for="laporanTanggalAkhir"
+                            class="form-label
+                                   fw-semibold">
+
+                            <i
+                                class="bi bi-calendar-check
+                                       me-1">
+                            </i>
+
+                            Tanggal Akhir
+
+                        </label>
+
+
+                        <input
+                            type="date"
+                            id="laporanTanggalAkhir"
+                            class="form-control
+                                   form-control-lg">
+
+                    </div>
+
+
+
+                    <!-- JENIS LAPORAN -->
+
+                    <div
+                        class="col-12
+                               col-md-4
+                               col-lg-3">
+
+                        <label
+                            for="jenisLaporan"
+                            class="form-label
+                                   fw-semibold">
+
+                            Jenis Laporan
+
+                        </label>
+
+
+                        <select
+                            id="jenisLaporan"
+                            class="form-select
+                                   form-select-lg">
+
+                            <option value="semua">
+                                Semua Aktivitas
+                            </option>
+
+                            <option value="penjualan">
+                                Penjualan
+                            </option>
+
+                            <option value="pengeluaran">
+                                Pengeluaran
+                            </option>
+
+                            <option value="piutang">
+                                Piutang
+                            </option>
+
+                            <option value="pembayaran_piutang">
+                                Pembayaran Piutang
+                            </option>
+
+                            <option value="stok">
+                                Stok
+                            </option>
+
+                            <option value="supplier">
+                                Supplier
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- BUTTON TERAPKAN -->
+
+                    <div
+                        class="col-12
+                               col-lg-3">
+
+                        <button
+                            type="button"
+                            id="btnTerapkanFilterLaporan"
+                            class="btn btn-primary
+                                   btn-lg
+                                   w-100">
+
+                            <i
+                                class="bi bi-funnel-fill
+                                       me-1">
+                            </i>
+
+                            Terapkan Filter
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ALERT
+        ================================================== -->
+
+        <div
+            id="alertLaporan"
+            class="mb-3">
+        </div>
+
+
+
+        <!-- =================================================
+             AREA KONTEN LAPORAN
+        ================================================== -->
+
+        <div
+            id="laporanContent">
+
+
+            <!-- BAGIAN BERIKUTNYA AKAN DITEMPATKAN
+                 DI DALAM MAIN INI -->
+<!-- =========================================================
+     TELURKITA PREMIUM V3
+     pages/laporan.html
+     BAGIAN 2
+     RINGKASAN KEUANGAN & OPERASIONAL
+========================================================= -->
+
+
+<!-- =====================================================
+     RINGKASAN UTAMA
+====================================================== -->
+
+<section
+    class="row g-3 mb-4">
+
+
+    <!-- TOTAL PENJUALAN -->
+
+    <div
+        class="col-12
+               col-sm-6
+               col-xl-3">
+
+        <div
+            class="card
+                   border-0
+                   shadow-sm
+                   rounded-4
+                   h-100">
+
+            <div
+                class="card-body p-3 p-md-4">
+
+                <div
+                    class="d-flex
+                           align-items-start
+                           justify-content-between
+                           gap-3">
+
+                    <div>
+
+                        <small
+                            class="text-muted
+                                   fw-semibold">
+
+                            TOTAL PENJUALAN
+
+                        </small>
+
+
+                        <h3
+                            id="laporanTotalPenjualan"
+                            class="fw-bold
+                                   mt-2
+                                   mb-1">
+
+                            Rp0
+
+                        </h3>
+
+
+                        <small
+                            class="text-muted">
+
+                            Nilai penjualan
+
+                        </small>
+
+                    </div>
+
+
+                    <div
+                        class="rounded-3
+                               p-3
+                               bg-primary-subtle
+                               text-primary">
+
+                        <i
+                            class="bi bi-cart-check-fill
+                                   fs-4">
+                        </i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- TOTAL PENGELUARAN -->
+
+    <div
+        class="col-12
+               col-sm-6
+               col-xl-3">
+
+        <div
+            class="card
+                   border-0
+                   shadow-sm
+                   rounded-4
+                   h-100">
+
+            <div
+                class="card-body p-3 p-md-4">
+
+                <div
+                    class="d-flex
+                           align-items-start
+                           justify-content-between
+                           gap-3">
+
+                    <div>
+
+                        <small
+                            class="text-muted
+                                   fw-semibold">
+
+                            TOTAL PENGELUARAN
+
+                        </small>
+
+
+                        <h3
+                            id="laporanTotalPengeluaran"
+                            class="fw-bold
+                                   mt-2
+                                   mb-1">
+
+                            Rp0
+
+                        </h3>
+
+
+                        <small
+                            class="text-muted">
+
+                            Biaya operasional
+
+                        </small>
+
+                    </div>
+
+
+                    <div
+                        class="rounded-3
+                               p-3
+                               bg-danger-subtle
+                               text-danger">
+
+                        <i
+                            class="bi bi-wallet2
+                                   fs-4">
+                        </i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- LABA BERSIH -->
+
+    <div
+        class="col-12
+               col-sm-6
+               col-xl-3">
+
+        <div
+            class="card
+                   border-0
+                   shadow-sm
+                   rounded-4
+                   h-100">
+
+            <div
+                class="card-body p-3 p-md-4">
+
+                <div
+                    class="d-flex
+                           align-items-start
+                           justify-content-between
+                           gap-3">
+
+                    <div>
+
+                        <small
+                            class="text-muted
+                                   fw-semibold">
+
+                            LABA BERSIH
+
+                        </small>
+
+
+                        <h3
+                            id="laporanLabaBersih"
+                            class="fw-bold
+                                   mt-2
+                                   mb-1">
+
+                            Rp0
+
+                        </h3>
+
+
+                        <small
+                            class="text-muted">
+
+                            Penjualan dikurangi biaya
+
+                        </small>
+
+                    </div>
+
+
+                    <div
+                        class="rounded-3
+                               p-3
+                               bg-success-subtle
+                               text-success">
+
+                        <i
+                            class="bi bi-graph-up-arrow
+                                   fs-4">
+                        </i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- PIUTANG -->
+
+    <div
+        class="col-12
+               col-sm-6
+               col-xl-3">
+
+        <div
+            class="card
+                   border-0
+                   shadow-sm
+                   rounded-4
+                   h-100">
+
+            <div
+                class="card-body p-3 p-md-4">
+
+                <div
+                    class="d-flex
+                           align-items-start
+                           justify-content-between
+                           gap-3">
+
+                    <div>
+
+                        <small
+                            class="text-muted
+                                   fw-semibold">
+
+                            SISA PIUTANG
+
+                        </small>
+
+
+                        <h3
+                            id="laporanSisaPiutang"
+                            class="fw-bold
+                                   mt-2
+                                   mb-1">
+
+                            Rp0
+
+                        </h3>
+
+
+                        <small
+                            class="text-muted">
+
+                            Belum tertagih
+
+                        </small>
+
+                    </div>
+
+
+                    <div
+                        class="rounded-3
+                               p-3
+                               bg-warning-subtle
+                               text-warning-emphasis">
+
+                        <i
+                            class="bi bi-credit-card-fill
+                                   fs-4">
+                        </i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     RINGKASAN OPERASIONAL
+====================================================== -->
+
+<section
+    class="row g-3 mb-4">
+
+
+    <!-- TOTAL RAK TERJUAL -->
+
+    <div
+        class="col-12
+               col-md-6
+               col-xl-3">
+
+        <div
+            class="card
+                   border-0
+                   shadow-sm
+                   rounded-4
+                   h-100">
+
+            <div
+                class="card-body">
+
+                <div
+                    class="d-flex
+                           justify-content-between
+                           align-items-center">
+
+                    <div>
+
+                        <small
+                            class="text-muted">
+
+                            RAK TERJUAL
+
+                        </small>
+
+
+                        <h4
+                            id="laporanRakTerjual"
+                            class="fw-bold
+                                   mb-0
+                                   mt-1">
+
+                            0 Rak
+
+                        </h4>
+
+                    </div>
+
+
+                    <i
+                        class="bi bi-box-seam
+                               fs-3
+                               text-primary">
+                    </i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- RAK MASUK -->
+
+    <div
+        class="col-12
+               col-md-6
+               col-xl-3">
+
+        <div
+            class="card
+                   border-0
+                   shadow-sm
+                   rounded-4
+                   h-100">
+
+            <div
+                class="card-body">
+
+                <div
+                    class="d-flex
+                           justify-content-between
+                           align-items-center">
+
+                    <div>
+
+                        <small
+                            class="text-muted">
+
+                            RAK MASUK
+
+                        </small>
+
+
+                        <h4
+                            id="laporanRakMasuk"
+                            class="fw-bold
+                                   mb-0
+                                   mt-1">
+
+                            0 Rak
+
+                        </h4>
+
+                    </div>
+
+
+                    <i
+                        class="bi bi-box-arrow-in-down
+                               fs-3
+                               text-success">
+                    </i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- JUMLAH TRANSAKSI -->
+
+    <div
+        class="col-12
+               col-md-6
+               col-xl-3">
+
+        <div
+            class="card
+                   border-0
+                   shadow-sm
+                   rounded-4
+                   h-100">
+
+            <div
+                class="card-body">
+
+                <div
+                    class="d-flex
+                           justify-content-between
+                           align-items-center">
+
+                    <div>
+
+                        <small
+                            class="text-muted">
+
+                            TRANSAKSI
+
+                        </small>
+
+
+                        <h4
+                            id="laporanJumlahTransaksi"
+                            class="fw-bold
+                                   mb-0
+                                   mt-1">
+
+                            0
+
+                        </h4>
+
+                    </div>
+
+
+                    <i
+                        class="bi bi-receipt
+                               fs-3
+                               text-info">
+                    </i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- PEMBAYARAN PIUTANG -->
+
+    <div
+        class="col-12
+               col-md-6
+               col-xl-3">
+
+        <div
+            class="card
+                   border-0
+                   shadow-sm
+                   rounded-4
+                   h-100">
+
+            <div
+                class="card-body">
+
+                <div
+                    class="d-flex
+                           justify-content-between
+                           align-items-center">
+
+                    <div>
+
+                        <small
+                            class="text-muted">
+
+                            PEMBAYARAN PIUTANG
+
+                        </small>
+
+
+                        <h4
+                            id="laporanPembayaranPiutang"
+                            class="fw-bold
+                                   mb-0
+                                   mt-1">
+
+                            Rp0
+
+                        </h4>
+
+                    </div>
+
+
+                    <i
+                        class="bi bi-cash-stack
+                               fs-3
+                               text-success">
+                    </i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PERBANDINGAN KEUANGAN
+====================================================== -->
+
+<section
+    class="row g-4 mb-4">
+
+
+    <!-- RINGKASAN PENDAPATAN -->
+
+    <div
+        class="col-12
+               col-lg-7">
+
+        <div
+            class="card
+                   border-0
+                   shadow-sm
+                   rounded-4
+                   h-100">
+
+            <div
+                class="card-header
+                       bg-transparent
+                       border-0
+                       pt-4
+                       px-4">
+
+                <div
+                    class="d-flex
+                           align-items-center
+                           justify-content-between">
+
+                    <div>
+
+                        <h5
+                            class="fw-bold
+                                   mb-1">
+
+                            Ringkasan Keuangan
+
+                        </h5>
+
+
+                        <small
+                            class="text-muted">
+
+                            Perbandingan pendapatan dan pengeluaran
+
+                        </small>
+
+                    </div>
+
+
+                    <i
+                        class="bi bi-pie-chart-fill
+                               text-primary
+                               fs-4">
+                    </i>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="card-body
+                       px-4
+                       pb-4">
+
+                <div
+                    class="row g-3">
+
+
+                    <!-- PENJUALAN -->
+
+                    <div
+                        class="col-12">
+
+                        <div
+                            class="d-flex
+                                   justify-content-between
+                                   mb-2">
+
+                            <span
+                                class="fw-semibold">
+
+                                Penjualan
+
+                            </span>
+
+
+                            <span
+                                id="persentasePenjualan"
+                                class="text-muted">
+
+                                0%
+
+                            </span>
+
+                        </div>
+
+
+                        <div
+                            class="progress"
+                            style="height: 10px;">
+
+                            <div
+                                id="barPenjualan"
+                                class="progress-bar"
+                                role="progressbar"
+                                style="width: 0%;">
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            class="text-end
+                                   mt-1">
+
+                            <small
+                                id="nilaiBarPenjualan"
+                                class="text-muted">
+
+                                Rp0
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PENGELUARAN -->
+
+                    <div
+                        class="col-12">
+
+                        <div
+                            class="d-flex
+                                   justify-content-between
+                                   mb-2">
+
+                            <span
+                                class="fw-semibold">
+
+                                Pengeluaran
+
+                            </span>
+
+
+                            <span
+                                id="persentasePengeluaran"
+                                class="text-muted">
+
+                                0%
+
+                            </span>
+
+                        </div>
+
+
+                        <div
+                            class="progress"
+                            style="height: 10px;">
+
+                            <div
+                                id="barPengeluaran"
+                                class="progress-bar bg-danger"
+                                role="progressbar"
+                                style="width: 0%;">
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            class="text-end
+                                   mt-1">
+
+                            <small
+                                id="nilaiBarPengeluaran"
+                                class="text-muted">
+
+                                Rp0
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- LABA -->
+
+                    <div
+                        class="col-12">
+
+                        <div
+                            class="d-flex
+                                   justify-content-between
+                                   mb-2">
+
+                            <span
+                                class="fw-semibold">
+
+                                Laba Bersih
+
+                            </span>
+
+
+                            <span
+                                id="persentaseLaba"
+                                class="text-muted">
+
+                                0%
+
+                            </span>
+
+                        </div>
+
+
+                        <div
+                            class="progress"
+                            style="height: 10px;">
+
+                            <div
+                                id="barLaba"
+                                class="progress-bar bg-success"
+                                role="progressbar"
+                                style="width: 0%;">
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            class="text-end
+                                   mt-1">
+
+                            <small
+                                id="nilaiBarLaba"
+                                class="text-muted">
+
+                                Rp0
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- STATUS PIUTANG -->
+
+    <div
+        class="col-12
+               col-lg-5">
+
+        <div
+            class="card
+                   border-0
+                   shadow-sm
+                   rounded-4
+                   h-100">
+
+            <div
+                class="card-header
+                       bg-transparent
+                       border-0
+                       pt-4
+                       px-4">
+
+                <h5
+                    class="fw-bold
+                           mb-1">
+
+                    Status Piutang
+
+                </h5>
+
+
+                <small
+                    class="text-muted">
+
+                    Kondisi piutang pada periode terpilih
+
+                </small>
+
+            </div>
+
+
+            <div
+                class="card-body
+                       px-4
+                       pb-4">
+
+
+                <div
+                    class="d-flex
+                           justify-content-between
+                           align-items-center
+                           py-3
+                           border-bottom">
+
+                    <div>
+
+                        <div
+                            class="fw-semibold">
+
+                            Total Piutang
+
+                        </div>
+
+                        <small
+                            class="text-muted">
+
+                            Nilai transaksi
+
+                        </small>
+
+                    </div>
+
+
+                    <strong
+                        id="laporanTotalPiutang"
+                        class="text-primary">
+
+                        Rp0
+
+                    </strong>
+
+                </div>
+
+
+                <div
+                    class="d-flex
+                           justify-content-between
+                           align-items-center
+                           py-3
+                           border-bottom">
+
+                    <div>
+
+                        <div
+                            class="fw-semibold">
+
+                            Sudah Dibayar
+
+                        </div>
+
+                        <small
+                            class="text-muted">
+
+                            Pembayaran diterima
+
+                        </small>
+
+                    </div>
+
+
+                    <strong
+                        id="laporanPiutangDibayar"
+                        class="text-success">
+
+                        Rp0
+
+                    </strong>
+
+                </div>
+
+
+                <div
+                    class="d-flex
+                           justify-content-between
+                           align-items-center
+                           py-3">
+
+                    <div>
+
+                        <div
+                            class="fw-semibold">
+
+                            Belum Dibayar
+
+                        </div>
+
+                        <small
+                            class="text-muted">
+
+                            Sisa piutang
+
+                        </small>
+
+                    </div>
+
+
+                    <strong
+                        id="laporanPiutangBelumDibayar"
+                        class="text-danger">
+
+                        Rp0
+
+                    </strong>
+
+                </div>
+
+
+                <div
+                    class="alert
+                           alert-warning
+                           border-0
+                           rounded-3
+                           mt-2
+                           mb-0">
+
+                    <i
+                        class="bi bi-exclamation-triangle-fill
+                               me-2">
+                    </i>
+
+                    <span
+                        id="laporanPeringatanPiutang">
+
+                        Tidak ada piutang jatuh tempo.
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     RINGKASAN STOK
+====================================================== -->
+
+<section
+    class="card
+           border-0
+           shadow-sm
+           rounded-4
+           mb-4">
+
+    <div
+        class="card-header
+               bg-transparent
+               border-0
+               pt-4
+               px-4">
+
+        <div
+            class="d-flex
+                   align-items-center
+                   justify-content-between">
+
+            <div>
+
+                <h5
+                    class="fw-bold
+                           mb-1">
+
+                    Ringkasan Stok
+
+                </h5>
+
+
+                <small
+                    class="text-muted">
+
+                    Pergerakan stok berdasarkan satuan Rak
+
+                </small>
+
+            </div>
+
+
+            <i
+                class="bi bi-boxes
+                       text-primary
+                       fs-4">
+            </i>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="card-body
+               px-4
+               pb-4">
+
+        <div
+            class="row g-3">
+
+
+            <div
+                class="col-6
+                       col-md-3">
+
+                <div
+                    class="p-3
+                           rounded-3
+                           bg-light">
+
+                    <small
+                        class="text-muted">
+
+                        Stok Awal
+
+                    </small>
+
+
+                    <div
+                        id="laporanStokAwal"
+                        class="fs-4
+                               fw-bold">
+
+                        0 Rak
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="col-6
+                       col-md-3">
+
+                <div
+                    class="p-3
+                           rounded-3
+                           bg-light">
+
+                    <small
+                        class="text-muted">
+
+                        Rak Masuk
+
+                    </small>
+
+
+                    <div
+                        id="laporanStokMasuk"
+                        class="fs-4
+                               fw-bold">
+
+                        0 Rak
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="col-6
+                       col-md-3">
+
+                <div
+                    class="p-3
+                           rounded-3
+                           bg-light">
+
+                    <small
+                        class="text-muted">
+
+                        Rak Terjual
+
+                    </small>
+
+
+                    <div
+                        id="laporanStokTerjual"
+                        class="fs-4
+                               fw-bold">
+
+                        0 Rak
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="col-6
+                       col-md-3">
+
+                <div
+                    class="p-3
+                           rounded-3
+                           bg-light">
+
+                    <small
+                        class="text-muted">
+
+                        Stok Akhir
+
+                    </small>
+
+
+                    <div
+                        id="laporanStokAkhir"
+                        class="fs-4
+                               fw-bold">
+
+                        0 Rak
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- =========================================================
+     TELURKITA PREMIUM V3
+     pages/laporan.html
+     BAGIAN 3
+     TABEL AKTIVITAS & RINCIAN TRANSAKSI
+========================================================= -->
+
+
+<!-- =====================================================
+     AKTIVITAS TRANSAKSI
+====================================================== -->
+
+<section
+    class="card
+           border-0
+           shadow-sm
+           rounded-4
+           mb-4">
+
+    <div
+        class="card-header
+               bg-transparent
+               border-0
+               pt-4
+               px-4">
+
+        <div
+            class="d-flex
+                   flex-column
+                   flex-md-row
+                   align-items-md-center
+                   justify-content-between
+                   gap-3">
+
+            <div>
+
+                <h5
+                    class="fw-bold
+                           mb-1">
+
+                    Aktivitas Transaksi
+
+                </h5>
+
+                <small
+                    class="text-muted">
+
+                    Rincian aktivitas berdasarkan periode yang dipilih
+
+                </small>
+
+            </div>
+
+
+            <div
+                class="d-flex
+                       align-items-center
+                       gap-2">
+
+                <span
+                    id="jumlahDataLaporan"
+                    class="badge
+                           text-bg-light
+                           border">
+
+                    0 transaksi
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="card-body p-0">
+
+        <!-- =================================================
+             MOBILE TABLE SCROLL
+        ================================================== -->
+
+        <div
+            class="table-responsive">
+
+            <table
+                class="table
+                       table-hover
+                       align-middle
+                       mb-0
+                       text-nowrap">
+
+                <thead
+                    class="table-light">
+
+                    <tr>
+
+                        <th
+                            class="px-4">
+
+                            No
+
+                        </th>
+
+                        <th>
+
+                            Tanggal
+
+                        </th>
+
+                        <th>
+
+                            Transaksi
+
+                        </th>
+
+                        <th>
+
+                            Keterangan
+
+                        </th>
+
+                        <th
+                            class="text-center">
+
+                            Rak
+
+                        </th>
+
+                        <th
+                            class="text-end">
+
+                            Nilai
+
+                        </th>
+
+                        <th
+                            class="text-center
+                                   px-4">
+
+                            Status
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody
+                    id="tabelLaporanBody">
+
+
+                    <!-- EMPTY STATE -->
+
+                    <tr
+                        id="laporanEmptyState">
+
+                        <td
+                            colspan="7"
+                            class="text-center
+                                   py-5">
+
+                            <div
+                                class="mb-3">
+
+                                <i
+                                    class="bi bi-inbox
+                                           display-5
+                                           text-muted">
+                                </i>
+
+                            </div>
+
+
+                            <h6
+                                class="fw-semibold">
+
+                                Belum ada aktivitas
+
+                            </h6>
+
+
+                            <p
+                                class="text-muted
+                                       mb-0">
+
+                                Belum ada transaksi pada periode yang dipilih.
+
+                            </p>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         FOOTER TABEL
+    ====================================================== -->
+
+    <div
+        class="card-footer
+               bg-transparent
+               border-0
+               px-4
+               py-3">
+
+        <div
+            class="d-flex
+                   flex-column
+                   flex-md-row
+                   justify-content-between
+                   align-items-md-center
+                   gap-2">
+
+            <small
+                id="infoPaginationLaporan"
+                class="text-muted">
+
+                Menampilkan 0 transaksi
+
+            </small>
+
+
+            <nav
+                aria-label="Pagination laporan">
+
+                <ul
+                    id="paginationLaporan"
+                    class="pagination
+                           pagination-sm
+                           mb-0">
+
+                    <!-- Pagination diisi oleh laporan.js -->
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     RINCIAN PENJUALAN
+====================================================== -->
+
+<section
+    class="row g-4 mb-4">
+
+
+    <!-- PENJUALAN PER PERIODE -->
+
+    <div
+        class="col-12
+               col-xl-7">
+
+        <div
+            class="card
+                   border-0
+                   shadow-sm
+                   rounded-4
+                   h-100">
+
+            <div
+                class="card-header
+                       bg-transparent
+                       border-0
+                       pt-4
+                       px-4">
+
+                <div
+                    class="d-flex
+                           align-items-center
+                           justify-content-between">
+
+                    <div>
+
+                        <h5
+                            class="fw-bold
+                                   mb-1">
+
+                            Rincian Penjualan
+
+                        </h5>
+
+
+                        <small
+                            class="text-muted">
+
+                            Penjualan berdasarkan jumlah Rak
+
+                        </small>
+
+                    </div>
+
+
+                    <i
+                        class="bi bi-cart-check
+                               text-primary
+                               fs-4">
+                    </i>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="card-body p-0">
+
+                <div
+                    class="table-responsive">
+
+                    <table
+                        class="table
+                               table-hover
+                               align-middle
+                               mb-0">
+
+                        <thead
+                            class="table-light">
+
+                            <tr>
+
+                                <th
+                                    class="px-4">
+
+                                    Tanggal
+
+                                </th>
+
+                                <th>
+
+                                    Pelanggan
+
+                                </th>
+
+                                <th
+                                    class="text-center">
+
+                                    Rak
+
+                                </th>
+
+                                <th
+                                    class="text-end">
+
+                                    Total
+
+                                </th>
+
+                                <th
+                                    class="text-center
+                                           px-4">
+
+                                    Pembayaran
+
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="tabelRincianPenjualan">
+
+                            <tr>
+
+                                <td
+                                    colspan="5"
+                                    class="text-center
+                                           text-muted
+                                           py-4">
+
+                                    Belum ada data penjualan.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- PENGELUARAN -->
+
+    <div
+        class="col-12
+               col-xl-5">
+
+        <div
+            class="card
+                   border-0
+                   shadow-sm
+                   rounded-4
+                   h-100">
+
+            <div
+                class="card-header
+                       bg-transparent
+                       border-0
+                       pt-4
+                       px-4">
+
+                <div
+                    class="d-flex
+                           align-items-center
+                           justify-content-between">
+
+                    <div>
+
+                        <h5
+                            class="fw-bold
+                                   mb-1">
+
+                            Rincian Pengeluaran
+
+                        </h5>
+
+
+                        <small
+                            class="text-muted">
+
+                            Pengeluaran operasional
+
+                        </small>
+
+                    </div>
+
+
+                    <i
+                        class="bi bi-wallet2
+                               text-danger
+                               fs-4">
+                    </i>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="card-body p-0">
+
+                <div
+                    class="table-responsive">
+
+                    <table
+                        class="table
+                               table-hover
+                               align-middle
+                               mb-0">
+
+                        <thead
+                            class="table-light">
+
+                            <tr>
+
+                                <th
+                                    class="px-4">
+
+                                    Tanggal
+
+                                </th>
+
+                                <th>
+
+                                    Kategori
+
+                                </th>
+
+                                <th
+                                    class="text-end
+                                           px-4">
+
+                                    Nominal
+
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="tabelRincianPengeluaran">
+
+                            <tr>
+
+                                <td
+                                    colspan="3"
+                                    class="text-center
+                                           text-muted
+                                           py-4">
+
+                                    Belum ada data pengeluaran.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     RINCIAN PIUTANG
+====================================================== -->
+
+<section
+    class="card
+           border-0
+           shadow-sm
+           rounded-4
+           mb-4">
+
+    <div
+        class="card-header
+               bg-transparent
+               border-0
+               pt-4
+               px-4">
+
+        <div
+            class="d-flex
+                   align-items-center
+                   justify-content-between">
+
+            <div>
+
+                <h5
+                    class="fw-bold
+                           mb-1">
+
+                    Rincian Piutang
+
+                </h5>
+
+
+                <small
+                    class="text-muted">
+
+                    Posisi piutang dan pembayaran pelanggan
+
+                </small>
+
+            </div>
+
+
+            <i
+                class="bi bi-credit-card
+                       text-warning
+                       fs-4">
+            </i>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="card-body p-0">
+
+        <div
+            class="table-responsive">
+
+            <table
+                class="table
+                       table-hover
+                       align-middle
+                       mb-0">
+
+                <thead
+                    class="table-light">
+
+                    <tr>
+
+                        <th
+                            class="px-4">
+
+                            Tanggal
+
+                        </th>
+
+                        <th>
+
+                            Pelanggan
+
+                        </th>
+
+                        <th
+                            class="text-center">
+
+                            Rak
+
+                        </th>
+
+                        <th
+                            class="text-end">
+
+                            Total
+
+                        </th>
+
+                        <th
+                            class="text-end">
+
+                            Dibayar
+
+                        </th>
+
+                        <th
+                            class="text-end">
+
+                            Sisa
+
+                        </th>
+
+                        <th
+                            class="text-center
+                                   px-4">
+
+                            Status
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody
+                    id="tabelRincianPiutang">
+
+                    <tr>
+
+                        <td
+                            colspan="7"
+                            class="text-center
+                                   text-muted
+                                   py-4">
+
+                            Belum ada data piutang.
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     RINCIAN PEMBAYARAN PIUTANG
+====================================================== -->
+
+<section
+    class="card
+           border-0
+           shadow-sm
+           rounded-4
+           mb-4">
+
+    <div
+        class="card-header
+               bg-transparent
+               border-0
+               pt-4
+               px-4">
+
+        <div
+            class="d-flex
+                   align-items-center
+                   justify-content-between">
+
+            <div>
+
+                <h5
+                    class="fw-bold
+                           mb-1">
+
+                    Riwayat Pembayaran Piutang
+
+                </h5>
+
+
+                <small
+                    class="text-muted">
+
+                    Pembayaran yang diterima pada periode terpilih
+
+                </small>
+
+            </div>
+
+
+            <i
+                class="bi bi-cash-stack
+                       text-success
+                       fs-4">
+            </i>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="card-body p-0">
+
+        <div
+            class="table-responsive">
+
+            <table
+                class="table
+                       table-hover
+                       align-middle
+                       mb-0">
+
+                <thead
+                    class="table-light">
+
+                    <tr>
+
+                        <th
+                            class="px-4">
+
+                            Tanggal
+
+                        </th>
+
+                        <th>
+
+                            Pelanggan
+
+                        </th>
+
+                        <th>
+
+                            No. Transaksi
+
+                        </th>
+
+                        <th>
+
+                            Metode
+
+                        </th>
+
+                        <th
+                            class="text-end">
+
+                            Nominal
+
+                        </th>
+
+                        <th
+                            class="px-4">
+
+                            Keterangan
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody
+                    id="tabelPembayaranPiutang">
+
+                    <tr>
+
+                        <td
+                            colspan="6"
+                            class="text-center
+                                   text-muted
+                                   py-4">
+
+                            Belum ada pembayaran piutang.
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- =========================================================
+     TELURKITA PREMIUM V3
+     pages/laporan.html
+     BAGIAN 4
+     REKAP PERIODE, CATATAN & PENUTUP
+========================================================= -->
+
+
+<!-- =====================================================
+     REKAP PERIODE
+====================================================== -->
+
+<section
+    class="card
+           border-0
+           shadow-sm
+           rounded-4
+           mb-4">
+
+    <div
+        class="card-header
+               bg-transparent
+               border-0
+               pt-4
+               px-4">
+
+        <div
+            class="d-flex
+                   align-items-center
+                   justify-content-between">
+
+            <div>
+
+                <h5
+                    class="fw-bold
+                           mb-1">
+
+                    Rekap Periode
+
+                </h5>
+
+                <small
+                    class="text-muted">
+
+                    Ringkasan hasil usaha berdasarkan periode laporan
+
+                </small>
+
+            </div>
+
+
+            <i
+                class="bi bi-calendar3
+                       text-primary
+                       fs-4">
+            </i>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="card-body
+               px-4
+               pb-4">
+
+        <div
+            class="row g-3">
+
+
+            <!-- PERIODE -->
+
+            <div
+                class="col-12
+                       col-md-4">
+
+                <div
+                    class="p-3
+                           rounded-3
+                           bg-light
+                           h-100">
+
+                    <small
+                        class="text-muted">
+
+                        PERIODE LAPORAN
+
+                    </small>
+
+
+                    <div
+                        id="rekapPeriodeLaporan"
+                        class="fw-bold
+                               mt-2">
+
+                        -
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- OMZET -->
+
+            <div
+                class="col-12
+                       col-md-4">
+
+                <div
+                    class="p-3
+                           rounded-3
+                           bg-light
+                           h-100">
+
+                    <small
+                        class="text-muted">
+
+                        OMZET
+
+                    </small>
+
+
+                    <div
+                        id="rekapOmzetLaporan"
+                        class="fw-bold
+                               text-primary
+                               mt-2">
+
+                        Rp0
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- LABA -->
+
+            <div
+                class="col-12
+                       col-md-4">
+
+                <div
+                    class="p-3
+                           rounded-3
+                           bg-light
+                           h-100">
+
+                    <small
+                        class="text-muted">
+
+                        LABA BERSIH
+
+                    </small>
+
+
+                    <div
+                        id="rekapLabaLaporan"
+                        class="fw-bold
+                               text-success
+                               mt-2">
+
+                        Rp0
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RAK TERJUAL -->
+
+            <div
+                class="col-12
+                       col-md-4">
+
+                <div
+                    class="p-3
+                           rounded-3
+                           bg-light
+                           h-100">
+
+                    <small
+                        class="text-muted">
+
+                        TOTAL RAK TERJUAL
+
+                    </small>
+
+
+                    <div
+                        id="rekapRakTerjual"
+                        class="fw-bold
+                               mt-2">
+
+                        0 Rak
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PENGELUARAN -->
+
+            <div
+                class="col-12
+                       col-md-4">
+
+                <div
+                    class="p-3
+                           rounded-3
+                           bg-light
+                           h-100">
+
+                    <small
+                        class="text-muted">
+
+                        TOTAL PENGELUARAN
+
+                    </small>
+
+
+                    <div
+                        id="rekapPengeluaran"
+                        class="fw-bold
+                               text-danger
+                               mt-2">
+
+                        Rp0
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PIUTANG -->
+
+            <div
+                class="col-12
+                       col-md-4">
+
+                <div
+                    class="p-3
+                           rounded-3
+                           bg-light
+                           h-100">
+
+                    <small
+                        class="text-muted">
+
+                        SISA PIUTANG
+
+                    </small>
+
+
+                    <div
+                        id="rekapSisaPiutang"
+                        class="fw-bold
+                               text-warning-emphasis
+                               mt-2">
+
+                        Rp0
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CATATAN LAPORAN
+====================================================== -->
+
+<section
+    class="card
+           border-0
+           shadow-sm
+           rounded-4
+           mb-4">
+
+    <div
+        class="card-body
+               p-4">
+
+        <div
+            class="d-flex
+                   align-items-start
+                   gap-3">
+
+            <div
+                class="rounded-3
+                       p-3
+                       bg-primary-subtle
+                       text-primary">
+
+                <i
+                    class="bi bi-info-circle-fill
+                           fs-4">
+                </i>
+
+            </div>
+
+
+            <div>
+
+                <h6
+                    class="fw-bold
+                           mb-1">
+
+                    Catatan Laporan
+
+                </h6>
+
+
+                <p
+                    id="catatanLaporan"
+                    class="text-muted
+                           mb-0">
+
+                    Laporan akan dihitung secara otomatis berdasarkan
+                    data transaksi TelurKita pada periode yang dipilih.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER LAPORAN
+====================================================== -->
+
+<footer
+    class="py-4">
+
+    <div
+        class="text-center">
+
+        <small
+            class="text-muted">
+
+            TelurKita Premium V3
+
+        </small>
+
+
+        <div>
+
+            <small
+                class="text-muted">
+
+                Sistem pencatatan usaha telur berbasis Rak
+
+            </small>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================================
+     TUTUP CONTENT
+====================================================== -->
+
+</div>
+<!-- /#laporanContent -->
+
+
+</main>
+<!-- /main -->
+
+
+</div>
+<!-- /.container-fluid -->
+
+
+<!-- =====================================================
+     BOOTSTRAP JS
+====================================================== -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+<!-- =====================================================
+     TELURKITA GLOBAL SCRIPT
+====================================================== -->
+
+<script
+    src="../script.js">
+</script>
+
+
+<!-- =====================================================
+     LAPORAN SCRIPT
+     
+     FILE INI AKAN KITA BUAT SETELAH
+     pages/laporan.html SELESAI.
+====================================================== -->
+
+<script
+    src="../js/laporan.js">
+</script>
+
+
+</main>
+
+</div>
+
+</body>
+
+</html>

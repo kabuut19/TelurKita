@@ -1508,3 +1508,72 @@ UTILITIES
     box-shadow:var(--shadow);
 
 }
+
+/* =========================================================
+   TELURKITA PREMIUM V3 — GLOBAL CONSISTENCY PATCH
+   Generated from project audit
+========================================================= */
+
+:root {
+    --tk-radius: 14px;
+    --tk-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+body {
+    background: #f6f8fb;
+}
+
+.wrapper {
+    min-height: 100vh;
+}
+
+.main-content {
+    min-width: 0;
+}
+
+.main-content > .container-fluid,
+.main-content > .container {
+    width: 100%;
+}
+
+.pelanggan-wrapper,
+.pengaturan-wrapper {
+    max-width: none !important;
+    margin: 0 !important;
+}
+
+.pelanggan-card,
+.pengaturan-card {
+    border-radius: var(--tk-radius) !important;
+    box-shadow: var(--tk-shadow) !important;
+}
+
+.card {
+    border-radius: var(--tk-radius);
+}
+
+.table {
+    vertical-align: middle;
+}
+
+.btn,
+.form-control,
+.form-select {
+    border-radius: 10px;
+}
+
+.modal-content {
+    border-radius: 16px;
+}
+
+.page-link {
+    border-radius: 8px;
+    margin: 0 2px;
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
